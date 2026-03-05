@@ -3,25 +3,41 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 import userRoutes from "./routes/userRoutes.js";
+import path from "path";
+import { fileURLToPath } from "url";
 
 dotenv.config();
 
 const app = express();
 
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+
 app.use(
   cors({
-    origin: "http://localhost:5173", 
+    origin: [
+      "http://localhost:5173",      
+      "https://code-ascend.onrender.com" 
+    ],
     credentials: true
   })
 );
 
+
 app.use(express.json());
+
 
 app.use("/api/user", userRoutes);
 
-app.get("/", (req, res) => {
-  res.send("API is running...");
+
+app.use(express.static(path.join(__dirname, "../frontend/dist")));
+
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
 });
+
 
 mongoose
   .connect(process.env.MONGO_URI)
