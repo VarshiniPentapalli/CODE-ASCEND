@@ -20,6 +20,7 @@ export const getUser = async (req, res) => {
   res.json(user);
 };
 
+
 export const updateBookmarks = async (req, res) => {
   const { bookmarks } = req.body;
   const user = await User.findOneAndUpdate(
